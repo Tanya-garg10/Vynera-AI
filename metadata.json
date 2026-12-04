@@ -1,0 +1,6 @@
+{
+  "name": "Vynera AI",
+  "description": "Multilingual, multimodal AI business operations agent for Indian MSMEs — From Every Conversation to Intelligent Action.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
