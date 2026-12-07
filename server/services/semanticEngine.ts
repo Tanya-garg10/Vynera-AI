@@ -232,12 +232,19 @@ async function batchGetQueryEmbeddings(queries: string[]): Promise<Map<string, n
   return map;
 }
 
+function normalizeServerUrl(serverUrl: string): string {
+  const trimmed = serverUrl.trim().replace(/\/$/, '');
+  if (!trimmed) return '';
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
+}
+
 export async function pingSuperlinkedServer(serverUrl: string): Promise<boolean> {
-  if (!serverUrl || !serverUrl.trim()) return false;
+  const base = normalizeServerUrl(serverUrl);
+  if (!base) return false;
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 1500);
-    const res = await fetch(`${serverUrl.replace(/\/$/, '')}/health`, { signal: controller.signal });
+    const res = await fetch(`${base}/health`, { signal: controller.signal });
     clearTimeout(timer);
     return res.ok;
   } catch {
@@ -250,10 +257,12 @@ async function queryExternalSuperlinked(
   queryName: 'product_query' | 'customer_query',
   queryText: string
 ): Promise<Array<{ id: string; score: number }> | null> {
+  const base = normalizeServerUrl(serverUrl);
+  if (!base) return null;
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 2500);
-    const res = await fetch(`${serverUrl.replace(/\/$/, '')}/api/v1/search/${queryName}`, {
+    const res = await fetch(`${base}/api/v1/search/${queryName}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query_text: queryText, limit: 5 }),
