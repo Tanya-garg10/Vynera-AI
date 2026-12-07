@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: vynera-ai
+    runtime: node
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: NODE_ENV=production npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: SUPERLINKED_SERVER_URL
+        sync: false
+    disk:
+      name: vynera-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
