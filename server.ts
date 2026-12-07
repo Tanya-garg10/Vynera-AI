@@ -24,7 +24,7 @@ import {
   ProductRecord,
 } from './src/types/vynera.ts';
 
-const PORT = 3000;
+const PORT = 4242;
 const UPLOAD_DIR = path.resolve(process.cwd(), 'data', 'uploads');
 
 if (!fs.existsSync(UPLOAD_DIR)) {

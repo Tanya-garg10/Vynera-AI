@@ -1,29 +1,65 @@
 import {
   Activity,
+  BarChart3,
   Boxes,
   CheckSquare,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   Cpu,
-  GitMerge,
   Inbox,
   LayoutDashboard,
-  PackageSearch,
+  LogOut,
   Settings,
   Users,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BrandMark } from './BrandMark';
 
 export type NavPageId =
   | 'overview'
   | 'inbox'
-  | 'processing'
-  | 'matching'
+  | 'orders'
+  | 'intelligence'
   | 'approvals'
   | 'customers'
-  | 'catalogue'
-  | 'inventory'
-  | 'audit'
+  | 'products'
+  | 'analytics'
+  | 'activity'
   | 'settings';
+
+export function resolveNavPage(rawSegment: string | undefined): NavPageId {
+  const seg = (rawSegment || 'overview').toLowerCase().split('/')[0];
+  switch (seg) {
+    case 'overview':
+      return 'overview';
+    case 'inbox':
+      return 'inbox';
+    case 'orders':
+    case 'processing':
+      return 'orders';
+    case 'intelligence':
+    case 'matching':
+      return 'intelligence';
+    case 'approvals':
+      return 'approvals';
+    case 'customers':
+      return 'customers';
+    case 'products':
+    case 'catalogue':
+    case 'inventory':
+      return 'products';
+    case 'analytics':
+      return 'analytics';
+    case 'activity':
+    case 'audit':
+      return 'activity';
+    case 'settings':
+      return 'settings';
+    default:
+      return 'overview';
+  }
+}
 
 interface SidebarProps {
   activePage: NavPageId;
@@ -32,25 +68,45 @@ interface SidebarProps {
   onToggleCollapse: () => void;
   pendingApprovalsCount: number;
   lowStockCount: number;
+  inboxCount: number;
   mobileOpen: boolean;
   onCloseMobile: () => void;
+  companyName: string;
 }
 
-const NAV_ITEMS: Array<{
-  id: NavPageId;
-  label: string;
-  Icon: typeof LayoutDashboard;
+const NAV_GROUPS: Array<{
+  title: string;
+  items: Array<{
+    id: NavPageId;
+    label: string;
+    Icon: typeof LayoutDashboard;
+  }>;
 }> = [
-  { id: 'overview', label: 'Overview', Icon: LayoutDashboard },
-  { id: 'inbox', label: 'Intelligent Inbox', Icon: Inbox },
-  { id: 'processing', label: 'Order Processing', Icon: GitMerge },
-  { id: 'matching', label: 'AI Matching', Icon: Cpu },
-  { id: 'approvals', label: 'Approval Center', Icon: CheckSquare },
-  { id: 'customers', label: 'Customers', Icon: Users },
-  { id: 'catalogue', label: 'Product Catalogue', Icon: PackageSearch },
-  { id: 'inventory', label: 'Inventory', Icon: Boxes },
-  { id: 'audit', label: 'Activity & Audit', Icon: Activity },
-  { id: 'settings', label: 'Settings', Icon: Settings },
+  {
+    title: 'Command',
+    items: [
+      { id: 'overview', label: 'Overview', Icon: LayoutDashboard },
+      { id: 'inbox', label: 'Intelligent Inbox', Icon: Inbox },
+      { id: 'orders', label: 'Orders', Icon: ClipboardList },
+      { id: 'approvals', label: 'Approval Center', Icon: CheckSquare },
+    ],
+  },
+  {
+    title: 'Intelligence & Masters',
+    items: [
+      { id: 'intelligence', label: 'AI Intelligence', Icon: Cpu },
+      { id: 'customers', label: 'Customers', Icon: Users },
+      { id: 'products', label: 'Products & Inventory', Icon: Boxes },
+    ],
+  },
+  {
+    title: 'Observability',
+    items: [
+      { id: 'analytics', label: 'Analytics', Icon: BarChart3 },
+      { id: 'activity', label: 'Activity Logs', Icon: Activity },
+      { id: 'settings', label: 'Settings', Icon: Settings },
+    ],
+  },
 ];
 
 export function Sidebar({
@@ -60,40 +116,44 @@ export function Sidebar({
   onToggleCollapse,
   pendingApprovalsCount,
   lowStockCount,
+  inboxCount,
   mobileOpen,
   onCloseMobile,
+  companyName,
 }: SidebarProps) {
   return (
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-[#050a08]/80 backdrop-blur-sm lg:hidden"
           onClick={onCloseMobile}
         />
       )}
 
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 flex flex-col bg-[#080D1A] border-r border-white/[0.08] transition-[width,transform] duration-200 ease-out shrink-0 ${
-          collapsed ? 'lg:w-[72px]' : 'lg:w-[252px]'
-        } ${mobileOpen ? 'translate-x-0 w-[252px]' : '-translate-x-full lg:translate-x-0'}`}
+        aria-label="Primary workspace navigation"
+        className={`fixed lg:sticky top-0 inset-y-0 left-0 z-50 h-screen flex flex-col bg-[#060c09] border-r border-[rgba(245,240,230,0.08)] transition-[width,transform] duration-200 ease-out shrink-0 ${
+          collapsed ? 'lg:w-[76px]' : 'lg:w-[260px]'
+        } ${mobileOpen ? 'translate-x-0 w-[260px]' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* Brand Header */}
-        <div className="h-16 flex items-center justify-between px-4 border-b border-white/[0.08]">
+        <div className="h-16 flex items-center justify-between px-4 border-b border-[rgba(245,240,230,0.08)]">
           <button
             type="button"
             onClick={() => {
               onNavigate('overview');
               onCloseMobile();
             }}
-            className="flex items-center gap-3 text-left min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-md"
+            className="flex items-center gap-3 text-left min-w-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4f000]/50"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center text-white font-display font-bold text-sm shrink-0 shadow-[0_0_18px_rgba(124,58,237,0.35)]">
-              V
-            </div>
+            <BrandMark size="md" />
             {!collapsed && (
               <div className="min-w-0">
-                <div className="font-display font-semibold tracking-tight text-white text-base whitespace-nowrap">
-                  VYNERA AI
+                <div className="font-display font-semibold tracking-tight text-[#f5f0e6] text-base leading-none">
+                  Vynera <span className="text-[#c4f000]">AI</span>
+                </div>
+                <div className="text-[11px] text-[#8a9a7a] truncate mt-1">
+                  {companyName}
                 </div>
               </div>
             )}
@@ -103,69 +163,99 @@ export function Sidebar({
             type="button"
             onClick={onToggleCollapse}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="hidden lg:flex items-center justify-center w-7 h-7 rounded-md text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+            className="hidden lg:flex items-center justify-center w-7 h-7 rounded-md text-[#9a958a] hover:text-[#f5f0e6] hover:bg-[rgba(245,240,230,0.06)] transition-colors"
           >
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
           </button>
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 overflow-y-auto py-4 px-2.5 space-y-1">
-          {NAV_ITEMS.map(({ id, label, Icon }) => {
-            const active = activePage === id;
-            const count =
-              id === 'approvals'
-                ? pendingApprovalsCount
-                : id === 'inventory'
-                ? lowStockCount
-                : 0;
+        <nav className="flex-1 overflow-y-auto py-4 px-2.5 space-y-5">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.title} className="space-y-1">
+              {!collapsed && (
+                <div className="px-3 pb-1 text-[10px] font-mono uppercase tracking-[0.16em] text-[#6a6560]">
+                  {group.title}
+                </div>
+              )}
+              {group.items.map(({ id, label, Icon }) => {
+                const active = activePage === id;
+                const badgeCount =
+                  id === 'approvals'
+                    ? pendingApprovalsCount
+                    : id === 'products'
+                    ? lowStockCount
+                    : id === 'inbox'
+                    ? inboxCount
+                    : 0;
 
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => {
-                  onNavigate(id);
-                  onCloseMobile();
-                }}
-                title={collapsed ? label : undefined}
-                className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
-                  active
-                    ? 'bg-gradient-to-r from-violet-600/20 to-cyan-500/10 text-white border border-violet-500/30'
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent'
-                }`}
-              >
-                <span className="flex items-center gap-3 min-w-0">
-                  <Icon
-                    className={`w-4 h-4 shrink-0 ${
-                      active ? 'text-cyan-400' : 'text-slate-400'
-                    }`}
-                  />
-                  {!collapsed && <span className="truncate">{label}</span>}
-                </span>
-
-                {!collapsed && count > 0 && (
-                  <span
-                    className={`font-mono text-xs tabular-nums ${
-                      id === 'approvals' ? 'text-amber-300' : 'text-rose-400'
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => {
+                      onNavigate(id);
+                      onCloseMobile();
+                    }}
+                    title={collapsed ? label : undefined}
+                    aria-current={active ? 'page' : undefined}
+                    className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all whitespace-nowrap ${
+                      active
+                        ? 'bg-gradient-to-r from-[#c4f000]/16 via-[#c4f000]/8 to-transparent text-[#f5f0e6] border border-[#c4f000]/30 shadow-[0_0_20px_rgba(196,240,0,0.06)]'
+                        : 'text-[#9a958a] hover:text-[#f5f0e6] hover:bg-[rgba(245,240,230,0.04)] border border-transparent'
                     }`}
                   >
-                    {count}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+                    <span className="flex items-center gap-3 min-w-0">
+                      <Icon
+                        className={`w-4 h-4 shrink-0 transition-colors ${
+                          active ? 'text-[#c4f000]' : 'text-[#8a9a7a]'
+                        }`}
+                      />
+                      {!collapsed && <span className="truncate">{label}</span>}
+                    </span>
+
+                    {!collapsed && badgeCount > 0 && (
+                      <span
+                        className={`font-mono text-[11px] px-1.5 py-0.5 rounded-md tabular-nums ${
+                          id === 'approvals'
+                            ? 'bg-[#e8a800]/15 text-[#e8a800]'
+                            : id === 'products'
+                            ? 'bg-[#c44400]/20 text-[#e86400]'
+                            : 'bg-[rgba(245,240,230,0.08)] text-[#d4cfcc]'
+                        }`}
+                      >
+                        {badgeCount}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
-        {/* Bottom Workspace Info */}
-        {!collapsed && (
-          <div className="p-4 border-t border-white/[0.08]">
-            <p className="text-xs text-slate-400 leading-relaxed">
-              From Every Conversation to Intelligent Action.
-            </p>
-          </div>
-        )}
+        {/* Footer Public Link */}
+        <div className="p-3 border-t border-[rgba(245,240,230,0.08)] space-y-2">
+          {!collapsed && (
+            <div className="px-2 py-2 rounded-lg bg-[#0d1410] border border-[rgba(245,240,230,0.06)]">
+              <div className="flex items-center gap-2 text-[11px] font-medium text-[#c4f000]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#c4f000] animate-pulse" />
+                <span>Human-Gated Operations</span>
+              </div>
+              <p className="text-[11px] text-[#9a958a] mt-1 leading-snug">
+                Your business speaks. Vynera understands.
+              </p>
+            </div>
+          )}
+          <Link
+            to="/"
+            title="Public Website"
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-[#9a958a] hover:text-[#f5f0e6] hover:bg-[rgba(245,240,230,0.04)] transition-colors"
+          >
+            <LogOut className="w-3.5 h-3.5 shrink-0" />
+            {!collapsed && <span>Back to Public Site</span>}
+          </Link>
+        </div>
       </aside>
     </>
   );

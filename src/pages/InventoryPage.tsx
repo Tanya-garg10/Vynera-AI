@@ -25,19 +25,19 @@ export function InventoryPage({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-lg font-semibold text-white">
+        <h2 className="font-display text-lg font-semibold text-[#f5f0e6]">
           Warehouse Inventory & Stock Reservations
         </h2>
-        <p className="text-xs text-slate-400 mt-0.5">
+        <p className="text-xs text-[#9a958a]400 mt-0.5">
           Real-time physical stock, human-approved reservations, and low-stock reorder thresholds.
         </p>
       </div>
 
-      <section className="rounded-xl bg-[#0B101E] border border-white/[0.08] overflow-hidden">
+      <section className="rounded-xl bg-[#0d1210] border border-[rgba(245,240,230,0.08)]0.08] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/[0.08] text-xs text-slate-400">
+              <tr className="border-b border-[rgba(245,240,230,0.08)]0.08] text-xs text-[#9a958a]400">
                 <th className="py-3 px-4 font-medium">SKU & Location</th>
                 <th className="py-3 px-4 font-medium text-right">Physical Stock</th>
                 <th className="py-3 px-4 font-medium text-right">Reserved</th>
@@ -53,12 +53,12 @@ export function InventoryPage({
                 return (
                   <tr key={p.id} className="hover:bg-white/[0.02]">
                     <td className="py-3.5 px-4">
-                      <div className="font-medium text-white">{p.name}</div>
-                      <div className="text-xs font-mono text-slate-400">
+                      <div className="font-medium text-[#f5f0e6]">{p.name}</div>
+                      <div className="text-xs font-mono text-[#9a958a]400">
                         {p.sku} · {p.warehouseLocation}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-xs text-slate-200 tabular-nums">
+                    <td className="py-3.5 px-4 text-right font-mono text-xs text-[#9a958a]200 tabular-nums">
                       {p.stockAvailable} {p.unit}
                     </td>
                     <td className="py-3.5 px-4 text-right font-mono text-xs text-amber-300 tabular-nums">
@@ -74,7 +74,7 @@ export function InventoryPage({
                         {free} {p.unit}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-xs text-slate-400 tabular-nums">
+                    <td className="py-3.5 px-4 text-right font-mono text-xs text-[#9a958a]400 tabular-nums">
                       {p.reorderLevel}
                     </td>
                     <td className="py-3.5 px-4 text-right">
@@ -83,7 +83,7 @@ export function InventoryPage({
                           type="button"
                           onClick={() => onUpdateStock(p.id, Math.max(0, p.stockAvailable - 10))}
                           aria-label={`Decrease stock for ${p.name}`}
-                          className="p-1.5 rounded bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border border-white/[0.08]"
+                          className="p-1.5 rounded bg-white/[0.05] hover:bg-white/[0.1] text-[#9a958a]300 border border-[rgba(245,240,230,0.08)]0.08]"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
@@ -91,7 +91,7 @@ export function InventoryPage({
                           type="button"
                           onClick={() => onUpdateStock(p.id, p.stockAvailable + 10)}
                           aria-label={`Increase stock for ${p.name}`}
-                          className="p-1.5 rounded bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border border-white/[0.08]"
+                          className="p-1.5 rounded bg-white/[0.05] hover:bg-white/[0.1] text-[#9a958a]300 border border-[rgba(245,240,230,0.08)]0.08]"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>

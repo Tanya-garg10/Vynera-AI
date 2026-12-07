@@ -191,7 +191,7 @@
       "unit": "bag",
       "unitPrice": 24,
       "moq": 10,
-      "stockAvailable": 420,
+      "stockAvailable": 390,
       "stockReserved": 40,
       "reorderLevel": 100,
       "warehouseLocation": "Rack A-01",
@@ -214,7 +214,7 @@
       "unit": "tin",
       "unitPrice": 2280,
       "moq": 2,
-      "stockAvailable": 34,
+      "stockAvailable": 20,
       "stockReserved": 4,
       "reorderLevel": 12,
       "warehouseLocation": "Bay B-03",
@@ -237,7 +237,7 @@
       "unit": "tin",
       "unitPrice": 2090,
       "moq": 2,
-      "stockAvailable": 26,
+      "stockAvailable": 66,
       "stockReserved": 2,
       "reorderLevel": 10,
       "warehouseLocation": "Bay B-04",
@@ -306,7 +306,7 @@
       "unitPrice": 410,
       "moq": 5,
       "stockAvailable": 140,
-      "stockReserved": 15,
+      "stockReserved": 45,
       "reorderLevel": 35,
       "warehouseLocation": "Rack A-04",
       "aliases": [
@@ -372,7 +372,7 @@
       "unit": "box",
       "unitPrice": 195,
       "moq": 5,
-      "stockAvailable": 12,
+      "stockAvailable": 32,
       "stockReserved": 2,
       "reorderLevel": 20,
       "warehouseLocation": "Shelf E-03",
@@ -440,7 +440,7 @@
       "unitPrice": 175,
       "moq": 10,
       "stockAvailable": 150,
-      "stockReserved": 12,
+      "stockReserved": 52,
       "reorderLevel": 40,
       "warehouseLocation": "Bay B-06",
       "aliases": [
@@ -458,7 +458,7 @@
       "id": "WF-2026-1041",
       "scenarioKey": "seed_patel_approved",
       "createdAt": "2026-12-03T18:10:00.000Z",
-      "updatedAt": "2026-12-03T18:12:00.000Z",
+      "updatedAt": "2026-12-07T09:55:32.907Z",
       "channel": "whatsapp_text",
       "sourceLabel": "WhatsApp · Patel Supermart",
       "rawTextInput": "Hello team, Patel Supermart Ahmedabad needs 30 bags Aashirvaad Chakki Atta 10kg and 40 pouches Saffola Gold 1L by tomorrow 10 AM.",
@@ -668,7 +668,7 @@
       "agentDecision": "Approved",
       "decisionExplanation": "All inventory, MOQ, and credit checks passed for Patel Supermart Pvt Ltd. Held for final human sign-off before sending ₹19,300 commitment.",
       "clarificationQuestions": [],
-      "approvalStatus": "Pending Review",
+      "approvalStatus": "Approved",
       "generatedReply": {
         "language": "English",
         "body": "Thank you, Meenakshi ji! We have verified stock for 30 bags of Aashirvaad Shudh Chakki Atta (10kg) and 40 pouches of Saffola Gold Oil (1L) totaling ₹19,300 (plus applicable GST) under Net 21 Days terms. Once our dispatch lead confirms, your order will be scheduled for Ahmedabad delivery tomorrow by 10:00 AM.",
@@ -677,7 +677,8 @@
           "Verified against live stock & Net 21 terms",
           "No unapproved discount promised"
         ],
-        "sentToCustomer": false
+        "sentToCustomer": true,
+        "sentAt": "2026-12-07T09:55:32.887Z"
       },
       "semanticEngineUsed": "gemini-embedding-2-multispace",
       "aiModelUsed": "gemini-4-hydrogen",
@@ -706,11 +707,183 @@
           "action": "QUEUED_FOR_APPROVAL",
           "details": "Recommended Approved; awaiting human review (₹19,300)",
           "workflowId": "WF-2026-1041"
+        },
+        {
+          "id": "aud-1796637332907-sdku",
+          "timestamp": "2026-12-07T09:55:32.907Z",
+          "actor": "Arjun Mehta (Ops Director)",
+          "action": "HUMAN_APPROVED",
+          "details": "Approved workflow WF-2026-1041",
+          "workflowId": "WF-2026-1041"
         }
-      ]
+      ],
+      "approvedBy": "Arjun Mehta (Ops Director)",
+      "approvalNotes": ""
     }
   ],
   "auditLogs": [
+    {
+      "id": "aud-1796637332907-sdku",
+      "timestamp": "2026-12-07T09:55:32.907Z",
+      "actor": "Arjun Mehta (Ops Director)",
+      "action": "HUMAN_APPROVED",
+      "details": "Approved workflow WF-2026-1041",
+      "workflowId": "WF-2026-1041"
+    },
+    {
+      "id": "aud-1796637242269-f76j",
+      "timestamp": "2026-12-07T09:54:02.269Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FM-15L: stock 20, reserved 4"
+    },
+    {
+      "id": "aud-1796637241253-8d9m",
+      "timestamp": "2026-12-07T09:54:01.253Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FM-15L: stock 10, reserved 4"
+    },
+    {
+      "id": "aud-1796637234195-pgtl",
+      "timestamp": "2026-12-07T09:53:54.195Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-EV-500G: stock 32, reserved 2"
+    },
+    {
+      "id": "aud-1796637233132-wlvb",
+      "timestamp": "2026-12-07T09:53:53.132Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-EV-500G: stock 22, reserved 2"
+    },
+    {
+      "id": "aud-1796637213075-8ddl",
+      "timestamp": "2026-12-07T09:53:33.075Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FM-15L: stock 0, reserved 4"
+    },
+    {
+      "id": "aud-1796637212830-77lg",
+      "timestamp": "2026-12-07T09:53:32.830Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FM-15L: stock 0, reserved 4"
+    },
+    {
+      "id": "aud-1796637212649-vi4n",
+      "timestamp": "2026-12-07T09:53:32.649Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FM-15L: stock 0, reserved 4"
+    },
+    {
+      "id": "aud-1796637212408-4pdd",
+      "timestamp": "2026-12-07T09:53:32.409Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FM-15L: stock 4, reserved 4"
+    },
+    {
+      "id": "aud-1796637212216-lxg6",
+      "timestamp": "2026-12-07T09:53:32.216Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FM-15L: stock 14, reserved 4"
+    },
+    {
+      "id": "aud-1796637211997-5pk7",
+      "timestamp": "2026-12-07T09:53:31.997Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FM-15L: stock 24, reserved 4"
+    },
+    {
+      "id": "aud-1796637210640-5fsv",
+      "timestamp": "2026-12-07T09:53:30.640Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-TS-1KG: stock 390, reserved 40"
+    },
+    {
+      "id": "aud-1796637210017-sskj",
+      "timestamp": "2026-12-07T09:53:30.017Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-TS-1KG: stock 400, reserved 40"
+    },
+    {
+      "id": "aud-1796637209806-1nqf",
+      "timestamp": "2026-12-07T09:53:29.806Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-TS-1KG: stock 410, reserved 40"
+    },
+    {
+      "id": "aud-1796637207162-1xqa",
+      "timestamp": "2026-12-07T09:53:27.162Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FS-15L: stock 66, reserved 2"
+    },
+    {
+      "id": "aud-1796637206918-k2zg",
+      "timestamp": "2026-12-07T09:53:26.918Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FS-15L: stock 56, reserved 2"
+    },
+    {
+      "id": "aud-1796637206648-qtgi",
+      "timestamp": "2026-12-07T09:53:26.649Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FS-15L: stock 56, reserved 2"
+    },
+    {
+      "id": "aud-1796637206374-iixe",
+      "timestamp": "2026-12-07T09:53:26.374Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FS-15L: stock 56, reserved 2"
+    },
+    {
+      "id": "aud-1796637206165-uyc2",
+      "timestamp": "2026-12-07T09:53:26.165Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FS-15L: stock 46, reserved 2"
+    },
+    {
+      "id": "aud-1796637205923-bn55",
+      "timestamp": "2026-12-07T09:53:25.923Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FS-15L: stock 36, reserved 2"
+    },
+    {
+      "id": "aud-1796637205700-1mgx",
+      "timestamp": "2026-12-07T09:53:25.700Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FS-15L: stock 26, reserved 2"
+    },
+    {
+      "id": "aud-1796637204772-2leb",
+      "timestamp": "2026-12-07T09:53:24.772Z",
+      "actor": "Inventory Control",
+      "action": "INVENTORY_UPDATED",
+      "details": "Updated SKU-FS-15L: stock 16, reserved 2"
+    },
+    {
+      "id": "aud-1796637191597-5u1c",
+      "timestamp": "2026-12-07T09:53:11.597Z",
+      "actor": "System",
+      "action": "WORKSPACE_RESET",
+      "details": "Reset workspace records to initial Indian MSME demo seed."
+    },
     {
       "id": "aud-3",
       "timestamp": "2026-12-03T18:12:00.000Z",
